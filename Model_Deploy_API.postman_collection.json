@@ -1,0 +1,341 @@
+{
+  "info": {
+    "name": "Model Deploy API",
+    "description": "Complete collection for testing the Model Deploy API with Llama and Qwen models",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Health & Status",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            },
+            "description": "Check if the API is running and see GPU status"
+          },
+          "response": []
+        },
+        {
+          "name": "List Models",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/v1/models",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "models"]
+            },
+            "description": "List all available models and their status (downloaded/loaded)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Model Management",
+      "item": [
+        {
+          "name": "Load Llama 3.2 3B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/models/llama-3.2-3b/load",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "models", "llama-3.2-3b", "load"]
+            },
+            "description": "Load Llama 3.2 3B model into memory (~2 seconds)"
+          },
+          "response": []
+        },
+        {
+          "name": "Load Qwen 2.5 3B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/models/qwen-2.5-3b/load",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "models", "qwen-2.5-3b", "load"]
+            },
+            "description": "Load Qwen 2.5 3B model into memory (~2 seconds)"
+          },
+          "response": []
+        },
+        {
+          "name": "Unload Llama 3.2 3B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/models/llama-3.2-3b/unload",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "models", "llama-3.2-3b", "unload"]
+            },
+            "description": "Unload Llama model from memory"
+          },
+          "response": []
+        },
+        {
+          "name": "Unload Qwen 2.5 3B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/models/qwen-2.5-3b/unload",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "models", "qwen-2.5-3b", "unload"]
+            },
+            "description": "Unload Qwen model from memory"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Chat Completions",
+      "item": [
+        {
+          "name": "Simple Question",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"llama-3.2-3b\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"What is 2+2?\"\n    }\n  ],\n  \"max_tokens\": 50,\n  \"temperature\": 0.1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/chat/completions",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "chat", "completions"]
+            },
+            "description": "Simple factual question with low temperature"
+          },
+          "response": []
+        },
+        {
+          "name": "With System Prompt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"llama-3.2-3b\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are a helpful coding assistant. Keep answers brief and practical.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"How do I read a file in Python?\"\n    }\n  ],\n  \"max_tokens\": 150,\n  \"temperature\": 0.7\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/chat/completions",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "chat", "completions"]
+            },
+            "description": "Chat with system prompt to set behavior"
+          },
+          "response": []
+        },
+        {
+          "name": "Code Generation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"qwen-2.5-3b\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are an expert Python programmer.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Write a function to reverse a string\"\n    }\n  ],\n  \"max_tokens\": 200,\n  \"temperature\": 0.7\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/chat/completions",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "chat", "completions"]
+            },
+            "description": "Generate code with Qwen model"
+          },
+          "response": []
+        },
+        {
+          "name": "Multi-turn Conversation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"llama-3.2-3b\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"What is FastAPI?\"\n    },\n    {\n      \"role\": \"assistant\",\n      \"content\": \"FastAPI is a modern, fast web framework for building APIs with Python.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"What are its main advantages?\"\n    }\n  ],\n  \"max_tokens\": 200,\n  \"temperature\": 0.7\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/chat/completions",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "chat", "completions"]
+            },
+            "description": "Continue a conversation with context"
+          },
+          "response": []
+        },
+        {
+          "name": "Creative Writing",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"llama-3.2-3b\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Write a haiku about artificial intelligence\"\n    }\n  ],\n  \"max_tokens\": 50,\n  \"temperature\": 0.9\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/chat/completions",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "chat", "completions"]
+            },
+            "description": "Creative task with higher temperature"
+          },
+          "response": []
+        },
+        {
+          "name": "Streaming Response",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"llama-3.2-3b\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Write a short poem about coding\"\n    }\n  ],\n  \"max_tokens\": 100,\n  \"stream\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/chat/completions",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "chat", "completions"]
+            },
+            "description": "Stream response in real-time (SSE)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Text Completions",
+      "item": [
+        {
+          "name": "Simple Completion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"llama-3.2-3b\",\n  \"prompt\": \"Once upon a time in a land far away,\",\n  \"max_tokens\": 100,\n  \"temperature\": 0.8\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/completions",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "completions"]
+            },
+            "description": "Complete a text prompt (alternative to chat)"
+          },
+          "response": []
+        },
+        {
+          "name": "Code Completion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"qwen-2.5-3b\",\n  \"prompt\": \"def fibonacci(n):\\n    \\\"\\\"\\\"\",\n  \"max_tokens\": 150,\n  \"temperature\": 0.3\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/completions",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "completions"]
+            },
+            "description": "Complete code snippets"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ]
+}
+
